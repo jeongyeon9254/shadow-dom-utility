@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + TS</title>
+    <style>
+      :root {
+        --background-color: #f5f5a6;
+      }
+    </style>
+    <!-- <script src="https://s3.ap-northeast-2.amazonaws.com/core.front.static/test/review-script.min.js"></script> -->
+    <script type="module" src="/src/script/load.ts"></script>
+  </head>
+  <body>
+    <div style="display: flex; flex-direction: column; gap: 10px; width: 500px">
+      <hello-element
+        id="1"
+        name="Review Script 1"
+        data-code="123"
+        data-value="123"
+        data-initial="false"
+      ></hello-element>
+    </div>
+    <script>
+      // 2초 후 hello-element를 동적으로 추가
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          const container = document.querySelector('div');
+          if (!container) return;
+          const el = document.createElement('hello-element');
+          el.id = 'dynamic-1';
+          el.setAttribute('name', 'Dynamic Hello');
+          el.setAttribute('data-code', 'DYN-001');
+          el.setAttribute('data-value', 'dynamic');
+          el.setAttribute('data-initial', 'true');
+          container.appendChild(el);
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>

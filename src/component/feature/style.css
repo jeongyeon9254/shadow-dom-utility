@@ -1,0 +1,20 @@
+.container {
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 200ms;
+  background: var(--background-color, #ccc);
+}
+.cccc {
+  color: red;
+  &:hover {
+    color: blue;
+  }
+}
+.container.loading {
+  opacity: 0.6;
+}
+.container:hover {
+  background: #fafafa;
+}
